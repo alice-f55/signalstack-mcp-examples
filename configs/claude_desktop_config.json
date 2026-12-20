@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "signalstack-ats-hiring-radar": {
+      "url": "https://signalstack-labs--ats-hiring-radar-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    },
+    "signalstack-b2b-domain-intel": {
+      "url": "https://signalstack-labs--b2b-domain-intel-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
