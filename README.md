@@ -2,18 +2,18 @@
 
 Production-ready MCP (Model Context Protocol) configurations and minimal REST/MCP client examples for **SignalStack Labs** Apify Actors:
 
-1. **[Multi-ATS Jobs & Hiring Signals API + MCP Server](https://apify.com/signalstack_labs/ats-hiring-radar-mcp)** (`signalstack_labs/ats-hiring-radar-mcp`)
+1. **[Multi-ATS Jobs & Hiring Signals API + MCP Server](https://apify.com/signalstack_labs/ats-hiring-radar-mcp)** (`signalstack_labs/ats-hiring-radar-mcp` · v1.0.2)
    - Auto-detects public ATS boards across **Greenhouse, Lever, Ashby, Workable, SmartRecruiters, and Recruitee**.
-   - Extracts normalized job listings and computes hiring velocity / department expansion signals.
+   - Extracts normalized job listings with **buying-intent scoring (`intentScore`)**, **`signalEvidence`**, **`extractedTechStack`**, and hiring velocity / department expansion signals.
    - **MCP Endpoint**: `https://signalstack-labs--ats-hiring-radar-mcp.apify.actor/mcp`
    - **MCP Tools**: `detect_company_ats`, `search_ats_jobs`, `get_hiring_signals`
-   - **Pricing**: Pay-Per-Event from `$0.002` / normalized job listing (`$0.005` / MCP tool call; tiered volume discounts).
+   - **Pricing**: Pay-Per-Event from `$0.002` / normalized job listing (`$0.005` / MCP tool call; tiered volume discounts; empty boards and errors are free).
 
-2. **[B2B Domain Intel: Contacts, Tech Stack & GEO Audit + MCP](https://apify.com/signalstack_labs/b2b-domain-intel-mcp)** (`signalstack_labs/b2b-domain-intel-mcp`)
-   - Enriches any B2B domain with public contacts, 7 key pages, 140+ tech stack fingerprints, DNS MX/DMARC records, and a `0-100` AI-Readiness (`llms.txt` / GEO) audit.
+2. **[B2B Domain Intel: Contacts, Tech Stack & GEO Audit + MCP](https://apify.com/signalstack_labs/b2b-domain-intel-mcp)** (`signalstack_labs/b2b-domain-intel-mcp` · v1.0.3)
+   - Enriches any B2B domain with public contacts, 7 key pages, **170+ tech stack fingerprints + DNS TXT SaaS detection**, **`companyProfile`**, **`businessModelSignals`**, **`detectedAts`**, DNS MX/DMARC records, and a `0-100` AI-Readiness (`llms.txt` / GEO) audit.
    - **MCP Endpoint**: `https://signalstack-labs--b2b-domain-intel-mcp.apify.actor/mcp`
    - **MCP Tools**: `enrich_b2b_domain`, `audit_ai_readiness`, `detect_tech_stack`
-   - **Pricing**: Pay-Per-Event from `$0.004` / enriched domain (`$0.006` / MCP tool call; tiered volume discounts).
+   - **Pricing**: Pay-Per-Event from `$0.004` / enriched domain (`$0.006` / MCP tool call; tiered volume discounts; failed/WAF-blocked domains are free).
 
 ---
 
@@ -105,6 +105,48 @@ In any **n8n** workflow, add an **HTTP Request** node pointing to Apify's synchr
     "includeGeoAudit": true
   }
   ```
+
+---
+
+## 5. Sample Output Schemas
+
+### ATS Hiring Radar (`ats-hiring-radar-mcp` v1.0.2)
+
+```json
+{
+  "company": "linear.app",
+  "ats": "ashby",
+  "title": "Senior Product Engineer",
+  "department": "Engineering",
+  "location": "Remote (US/EU)",
+  "intentScore": 78,
+  "signalEvidence": ["ai-ml-expansion", "senior-engineering-hire"],
+  "extractedTechStack": ["TypeScript", "React", "GraphQL", "PostgreSQL"],
+  "jobUrl": "https://jobs.ashbyhq.com/linear/..."
+}
+```
+
+### B2B Domain Intel & GEO Audit (`b2b-domain-intel-mcp` v1.0.3)
+
+```json
+{
+  "domain": "apify.com",
+  "companyProfile": {
+    "title": "Apify: Full-stack web scraping and data extraction platform",
+    "hasPricingPage": true,
+    "hasDocsPage": true
+  },
+  "detectedAts": ["greenhouse"],
+  "businessModelSignals": ["saas", "usage-based-pricing", "self-serve-signup"],
+  "techStack": ["Cloudflare", "Next.js", "HubSpot", "Stripe"],
+  "geoAudit": {
+    "score": 85,
+    "hasLlmsTxt": true,
+    "hasRobotsTxt": true,
+    "hasStructuredData": true
+  }
+}
+```
 
 ---
 

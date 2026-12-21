@@ -33,6 +33,12 @@ async function main() {
   );
   const items = await runRes.json();
   console.log(`   HTTP ${runRes.status}, returned ${Array.isArray(items) ? items.length : 0} job listing(s).`);
+  if (Array.isArray(items) && items.length > 0) {
+    const sample = items[0];
+    console.log(
+      `   Sample: "${sample.title}" (${sample.ats || "unknown"}) | intentScore=${sample.intentScore ?? "n/a"} | tech=${JSON.stringify((sample.extractedTechStack || []).slice(0, 5))}`,
+    );
+  }
 }
 
 main().catch((err) => {

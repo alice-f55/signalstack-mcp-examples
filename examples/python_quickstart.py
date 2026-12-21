@@ -36,7 +36,7 @@ def main() -> None:
         health = http_json(url)
         print(f"   {name}: status={health.get('status')} tools={health.get('tools')}")
 
-    print("\n2) Running B2B Domain Intel sync call on example.com...")
+    print("\n2) Running B2B Domain Intel sync call on apify.com...")
     items = http_json(
         "https://api.apify.com/v2/acts/signalstack_labs~b2b-domain-intel-mcp/run-sync-get-dataset-items",
         payload={"domains": ["apify.com"], "includeGeoAudit": True},
@@ -44,7 +44,14 @@ def main() -> None:
     print(f"   Returned {len(items)} item(s).")
     if items:
         first = items[0]
-        print(f"   Domain: {first.get('domain')} | GEO Score: {first.get('geoAudit', {}).get('score')}")
+        geo = first.get("geoAudit") or {}
+        tech = first.get("techStack") or []
+        signals = first.get("businessModelSignals") or []
+        ats = first.get("detectedAts") or []
+        print(
+            f"   Domain: {first.get('domain')} | GEO Score: {geo.get('score')} "
+            f"| Tech Stack: {len(tech)} detected | ATS: {ats} | Signals: {signals[:4]}"
+        )
 
 
 if __name__ == "__main__":
