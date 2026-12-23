@@ -81,6 +81,15 @@ export APIFY_TOKEN="apify_api_your_token_here"
 node examples/node_quickstart.mjs
 ```
 
+### cURL Smoke Test (Zero Runtime Dependencies)
+
+Verify both Standby `/health` and Streamable HTTP `/mcp` (`tools/list`) endpoints directly from your shell:
+
+```bash
+export APIFY_TOKEN="apify_api_your_token_here"
+bash examples/curl_smoke_test.sh
+```
+
 ---
 
 ## 4. n8n Integration
