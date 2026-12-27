@@ -115,6 +115,13 @@ In any **n8n** workflow, add an **HTTP Request** node pointing to Apify's synchr
   }
   ```
 
+### Ready-to-Import Production n8n Workflows (SignalStack Labs)
+
+Want turnkey, production-hardened n8n v1.x workflows (with batching, pre-enrichment deduplication, structured AI output parsing, Gmail/HubSpot/Slack routing, and Error Trigger alerting) pre-wired to these Apify Actors?
+
+- **[B2B Hiring-Intent Outbound Engine ($19)](https://ko-fi.com/s/508419d490)** — 24 official n8n nodes + 15-min Setup Guide. Batched multi-ATS hiring surge radar -> structured AI ICP scoring -> human-in-the-loop Gmail Drafts + Slack daily rollup.
+- **[B2B Lead Enrichment & GEO Sales Brief Generator ($15)](https://ko-fi.com/s/267feaaac9)** — 22 official n8n nodes + 15-min Setup Guide. Webhook/Sheets intake -> pre-Apify dedup + freemail guard -> 172+ tech stack & live GEO audit -> synchronous HTTP 200 JSON reply + HubSpot & Slack Hot Tier 1 Deal Briefs.
+
 ---
 
 ## 5. Sample Output Schemas
