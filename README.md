@@ -1,5 +1,7 @@
 # SignalStack MCP Examples
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-alice-f55-signalstack-mcp-examples-1e103f56/badge.svg)](https://www.tensorblock.co/mcp/servers/github-alice-f55-signalstack-mcp-examples-1e103f56)
+
 Production-ready MCP (Model Context Protocol) configurations and minimal REST/MCP client examples for **SignalStack Labs** Apify Actors:
 
 1. **[Multi-ATS Jobs & Hiring Signals API + MCP Server](https://apify.com/signalstack_labs/ats-hiring-radar-mcp)** (`signalstack_labs/ats-hiring-radar-mcp` · v1.0.2)
