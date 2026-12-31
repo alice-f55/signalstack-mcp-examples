@@ -90,6 +90,10 @@ export APIFY_TOKEN="apify_api_your_token_here"
 bash examples/curl_smoke_test.sh
 ```
 
+### 1-Minute Real-Company End-to-End Output
+
+See [examples/real-company-demo.md](examples/real-company-demo.md) for a real, verified back-to-back MCP run against `linear.app` (Ashby 31 open roles, 55% GTM hiring surge, 18 detected technologies, and `65/100` GEO / `llms.txt` audit captured in ~11 seconds).
+
 ---
 
 ## 4. n8n Integration
